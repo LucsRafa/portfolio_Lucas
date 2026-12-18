@@ -1,82 +1,58 @@
 <template>
-  <section id="projects" class="mx-auto max-w-6xl px-6 py-12">
-    <header class="mb-8 flex flex-col gap-3">
-      <p class="text-sm uppercase tracking-[0.3em] text-primary">Projetos</p>
-      <h2 class="font-display text-3xl font-semibold text-slate-900 dark:text-white md:text-4xl">
-        Destaques recentes
-      </h2>
-      <p class="max-w-2xl text-base text-slate-700 dark:text-slate-200/80">
-        Alguns projetos que desenvolvi recentemente e que contam um pouco da minha jornada como desenvolvedor PHP full stack.
-      </p>
-    </header>
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projetos</h2>
+        <p>Três projetos do meu GitHub, dois deles no ar, em Java, Laravel, Vue e Next.js.</p>
+      </div>
 
-    <div class="flex flex-col gap-8">
-      <article
-        v-for="(project, i) in projects"
-        :key="project.id"
-        v-animateonscroll="{ enterClass: 'animate-enter fade-up', leaveClass: 'animate-leave fade-up' }"
-        :style="{ '--a-delay': i * 90 + 'ms' }"
-        class="flex flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg transition hover:border-primary/40 hover:shadow-glow md:flex-row dark:border-white/5 dark:bg-white/5 dark:backdrop-blur-sm"
-      >
-        <div class="md:w-1/3">
-          <div
-            class="overflow-hidden rounded-xl"
-            v-parallax="{ speed: 24 }"
-          >
-            <img :src="project.image" :alt="project.title" class="h-52 w-full object-cover transition duration-500 hover:scale-105" />
-          </div>
-        </div>
-        <div
-          class="flex flex-1 flex-col justify-center gap-4"
-          v-parallax="{ speed: 12, reverse: true }"
+      <div class="bento">
+        <article
+          v-for="project in projects"
+          :key="project.id"
+          class="proj"
+          :class="project.size"
+          :style="{ '--hue': project.hue }"
         >
-          <div class="flex flex-col gap-2">
-            <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-300/70">
-              <span class="flex items-center gap-1">
-                <i class="pi text-slate-500 dark:text-slate-300/70" :class="project.status.icon"></i>
-                {{ project.status.label }}
-              </span>
-              <span v-if="project.year" class="opacity-60">•</span>
-              <span v-if="project.year">{{ project.year }}</span>
+          <div v-if="project.image" class="cover shot">
+            <img :src="project.image" :alt="project.imageAlt" width="1907" height="883" loading="lazy" />
+          </div>
+          <div v-else class="cover" aria-hidden="true">
+            <PortfolioCover :name="project.cover" />
+          </div>
+
+          <div class="body">
+            <div class="meta">
+              <span class="pill"><i></i>{{ project.status }}</span>
+              <span>{{ project.meta }}</span>
             </div>
-            <h3 class="font-display text-2xl font-semibold text-slate-900 dark:text-white">{{ project.title }}</h3>
-            <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200/80">{{ project.description }}</p>
+            <h3>{{ project.title }}</h3>
+            <p class="desc">{{ project.description }}</p>
+            <ul class="facts">
+              <li v-for="fact in project.facts" :key="fact">{{ fact }}</li>
+            </ul>
+            <div class="tags">
+              <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+            </div>
+            <div class="links">
+              <template v-for="link in project.links" :key="link.label">
+                <span v-if="link.kind === 'private'" class="link off"><i class="pi pi-lock" aria-hidden="true"></i>{{ link.label }}</span>
+                <a v-else class="link" :href="link.href" target="_blank" rel="noopener noreferrer">
+                  <i :class="link.kind === 'github' ? 'pi pi-github' : 'pi pi-external-link'" aria-hidden="true"></i>{{ link.label }}
+                </a>
+              </template>
+            </div>
           </div>
-
-          <div class="flex flex-wrap gap-2">
-            <Chip
-              v-for="tag in project.tags"
-              :key="tag.label"
-              :label="tag.label"
-              :icon="tag.icon"
-              class="!bg-primary/10 !text-primary hover:!bg-primary hover:!text-white transition-colors dark:hover:!text-primary-contrast"
-            />
-          </div>
-
-          <div v-if="project.links?.length" class="flex flex-wrap gap-4 pt-2">
-            <a
-              v-for="link in project.links"
-              :key="link.label"
-              :href="link.href"
-              class="flex items-center gap-2 text-sm font-medium text-primary hover:text-slate-900 dark:hover:text-white"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="pi" :class="link.icon"></i>
-              <span>{{ link.label }}</span>
-            </a>
-          </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup>
+  import PortfolioCover from './PortfolioCover.vue'
+
   defineProps({
-    projects: {
-      type: Array,
-      default: () => [],
-    },
-  });
+    projects: { type: Array, default: () => [] },
+  })
 </script>

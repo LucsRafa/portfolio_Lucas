@@ -1,45 +1,53 @@
 <template>
-  <section
-    class="mx-auto max-w-6xl px-6 pb-16"
-    v-animateonscroll="{ enterClass: 'animate-enter fade-up', leaveClass: 'animate-leave fade-up' }"
-  >
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg dark:border-white/5 dark:bg-white/5 dark:backdrop-blur-sm">
-      <header class="mb-6 flex flex-col gap-2 text-slate-700 dark:text-slate-200/70">
-        <p class="text-sm uppercase tracking-[0.3em] text-primary">Tecnologias</p>
-        <h2 class="font-display text-2xl font-semibold text-slate-900 dark:text-white md:text-3xl">Toolkit principal</h2>
-        <p class="text-slate-700 dark:text-slate-200/70">Distribuição das tecnologias que uso no dia a dia.</p>
-      </header>
-      <MeterGroup :value="technologies || []" class="mb-6" />
-      <ul class="grid gap-3 md:grid-cols-2">
-        <li
-          v-for="(tech, i) in technologies || []"
-          :key="tech.label"
-          v-animateonscroll="{ enterClass: 'animate-enter fade-up', leaveClass: 'animate-leave fade-up' }"
-          :style="{ '--a-delay': i * 70 + 'ms' }"
-          v-parallax="{ speed: 8, reverse: i % 2 === 0 }"
-          class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-white/5 dark:bg-white/5"
-        >
-          <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-xl text-primary">
-              <i class="pi" :class="tech.icon"></i>
-            </span>
-            <div class="flex flex-col">
-              <span class="font-medium text-slate-900 dark:text-white">{{ tech.label }}</span>
-              <span class="text-sm text-slate-700 dark:text-slate-200/70">{{ tech.description }}</span>
-            </div>
+  <section id="toolkit">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Competências e stack</h2>
+        <p>Tecnologias que usei nos projetos acima e no trabalho, e a distribuição do meu dia a dia.</p>
+      </div>
+
+      <div v-if="skills.length" class="skills">
+        <div v-for="group in skills" :key="group.title">
+          <h3>{{ group.title }}</h3>
+          <p>{{ group.description }}</p>
+          <div class="tags">
+            <span v-for="item in group.items" :key="item" class="tag">{{ item }}</span>
           </div>
-          <span class="text-lg font-semibold text-primary">{{ tech.value }}%</span>
+        </div>
+      </div>
+
+      <div class="stack" role="img" :aria-label="summary">
+        <b v-for="tech in technologies" :key="tech.label" :style="{ flex: tech.value, background: tech.color }"></b>
+      </div>
+      <ul class="tech">
+        <li v-for="tech in technologies" :key="tech.label" :style="{ '--c': tech.color }">
+          <i></i><strong>{{ tech.label }}</strong><span class="pct">{{ tech.value }}%</span>
+          <span class="d">{{ tech.description }}</span>
         </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dia-a-dia">
+    <div class="wrap">
+      <div class="sec-head"><h2>No dia a dia</h2></div>
+      <ul class="daily">
+        <li v-for="item in activities" :key="item">{{ item }}</li>
       </ul>
     </div>
   </section>
 </template>
 
 <script setup>
-  defineProps({
-    technologies: {
-      type: Array,
-      default: () => [],
-    },
-  });
+  import { computed } from 'vue'
+
+  const props = defineProps({
+    technologies: { type: Array, default: () => [] },
+    skills: { type: Array, default: () => [] },
+    activities: { type: Array, default: () => [] },
+  })
+
+  const summary = computed(
+    () => 'Distribuição: ' + props.technologies.map((t) => `${t.label} ${t.value}%`).join(', ')
+  )
 </script>

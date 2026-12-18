@@ -8,20 +8,21 @@
       />
     </template>
 
-    <div v-if="loading" class="flex min-h-[60vh] items-center justify-center">
-      <span class="text-slate-200/80">Carregando portfólio…</span>
-    </div>
+    <div v-if="loading" class="state" role="status">Carregando portfólio…</div>
 
-    <div v-else-if="error" class="flex min-h-[60vh] items-center justify-center">
-      <p class="max-w-md rounded-xl border border-red-500/40 bg-red-500/10 px-6 py-4 text-center text-red-200">
-        {{ error }}
-      </p>
+    <div v-else-if="error" class="state">
+      <p class="state-error" role="alert">{{ error }}</p>
     </div>
 
     <template v-else>
       <PortfolioHero :hero="portfolio.hero" />
       <PortfolioProjects :projects="portfolio.projects" />
-      <PortfolioTechMeter :technologies="portfolio.technologies" />
+      <PortfolioExperience :items="portfolio.experience" />
+      <PortfolioTechMeter
+        :technologies="portfolio.technologies"
+        :skills="portfolio.skills"
+        :activities="portfolio.hero?.activities"
+      />
     </template>
 
     <template #footer>
@@ -36,6 +37,7 @@
   import PortfolioHeader from '../components/PortfolioHeader.vue';
   import PortfolioHero from '../components/PortfolioHero.vue';
   import PortfolioProjects from '../components/PortfolioProjects.vue';
+  import PortfolioExperience from '../components/PortfolioExperience.vue';
   import PortfolioTechMeter from '../components/PortfolioTechMeter.vue';
   import PortfolioFooter from '../components/PortfolioFooter.vue';
   import { fetchPortfolio } from '../services/portfolioService.js';

@@ -5,8 +5,8 @@ import { initTheme } from '@/shared/styles/theme/themeManager.js';
 (async () => {
   // Initialize theme before app mounts to avoid FOUC
   try {
-    // Tema padrão: escuro (visual original)
-    initTheme('dark');
+    // Tema padrão: segue o sistema; a escolha do visitante fica salva
+    initTheme('system');
   } catch (err) {
     // Ignora indisponibilidade de storage/DOM no bootstrap
     void err;
